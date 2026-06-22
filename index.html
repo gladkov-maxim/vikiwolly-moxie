@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скоро...</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Сброс базовых отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Настройки фона и центрирования */
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            
+            /* Анимированный градиентный фон */
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        /* Анимация переливания фона */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Стили для главного текста */
+        .coming-soon-text {
+            font-size: 12vw; /* Адаптивный размер текста */
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-left: 0.15em; /* Компенсация letter-spacing для идеального центрирования */
+            text-align: center;
+            
+            /* Легкое свечение */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 
+                         0 0 40px rgba(255, 255, 255, 0.2);
+                         
+            /* Анимация пульсации текста */
+            animation: pulse 3s infinite alternate ease-in-out;
+            cursor: default;
+            user-select: none;
+        }
+
+        /* Анимация пульсации (увеличение свечения и масштаба) */
+        @keyframes pulse {
+            0% { 
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(255, 255, 255, 0.2);
+            }
+            100% { 
+                transform: scale(1.03);
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        /* Адаптивность для мобильных телефонов */
+        @media (max-width: 768px) {
+            .coming-soon-text {
+                font-size: 18vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="coming-soon-text">Скоро</h1>
+    </div>
+
+</body>
+</html>
