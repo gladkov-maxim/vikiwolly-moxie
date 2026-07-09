@@ -1,87 +1,1752 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Скоро...</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viki Wolly & Moxie</title>
+
+  <link rel="icon" type="image/png" href="images/heart.png"><link rel="icon" type="image/png" href="images/heart.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script defer src="https://unpkg.com/scrollreveal"></script>
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    /* =========================================
+       1. ПЕРЕМЕННЫЕ
+       ========================================= */
+    :root {
+      --background: #f9f5f8;
+      --on-background: #f9f5f8;
+      --primary: #d095ff;
+      --secondary: #86209d;
+      --surface-variant: #262528;
+      --on-surface: #f9f5f8;
+      --on-surface-variant: #adaaad;
+
+      --font-body: 'Inter', sans-serif;
+      --font-headline: 'Space Grotesk', sans-serif;
+      
+      --max-width: 90rem; 
+      --spacing-md: 1.5rem;
+    }
+
+    /* =========================================
+       2. БАЗОВЫЕ СТИЛИ
+       ========================================= */
+    *, *::before, *::after { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    body {
+      font-family: var(--font-body);
+      background: var(--background); 
+      color: var(--on-background);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background-color: rgba(208, 149, 255, 0.3); }
+    img { max-width: 100%; display: block; }
     
-    <style>
-        /* Сброс базовых отступов */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    .container { 
+      max-width: var(--max-width); 
+      margin: 0 auto; 
+      padding: 4rem var(--spacing-md); 
+    }
 
-        /* Настройки фона и центрирования */
-        body {
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Montserrat', sans-serif;
-            overflow: hidden;
-            
-            /* Анимированный градиентный фон */
-            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-        }
+    /* =========================================
+       3. ГЛАВНЫЙ ЭКРАН (HERO)
+       ========================================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(to right, #d37dd4, #ca4ea1, #ee5ec3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
 
-        /* Анимация переливания фона */
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    .hero-text {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: #ffffff;
+      pointer-events: none;
+      padding: 0 1rem;
+    }
 
-        /* Стили для главного текста */
-        .coming-soon-text {
-            font-size: 12vw; /* Адаптивный размер текста */
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-left: 0.15em; /* Компенсация letter-spacing для идеального центрирования */
-            text-align: center;
-            
-            /* Легкое свечение */
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 
-                         0 0 40px rgba(255, 255, 255, 0.2);
-                         
-            /* Анимация пульсации текста */
-            animation: pulse 3s infinite alternate ease-in-out;
-            cursor: default;
-            user-select: none;
-        }
+    .hero-text h1 {
+      font-family: var(--font-headline);
+      font-size: 5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(186, 85, 211, 0.6);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      visibility: hidden;
+    }
 
-        /* Анимация пульсации (увеличение свечения и масштаба) */
-        @keyframes pulse {
-            0% { 
-                transform: scale(1);
-                text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(255, 255, 255, 0.2);
-            }
-            100% { 
-                transform: scale(1.03);
-                text-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.4);
-            }
-        }
+    .hero-text p {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      visibility: hidden;
+    }
 
-        /* Адаптивность для мобильных телефонов */
-        @media (max-width: 768px) {
-            .coming-soon-text {
-                font-size: 18vw;
-            }
-        }
-    </style>
+    .floating-img {
+      position: absolute;
+      z-index: 1;
+      object-fit: cover; 
+      border-radius: 16px; 
+      opacity: 0.6;
+      filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.5));
+      transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+      
+      width: var(--img-width);
+      height: var(--img-height);
+    }
+
+    .floating-img:hover {
+      opacity: 1;
+      z-index: 5;
+      cursor: pointer;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+    }
+
+    @media (max-width: 768px) {
+      .floating-img {
+        width: calc(var(--img-width) * 0.5);
+        height: calc(var(--img-height) * 0.5);
+      }
+    }
+
+    @keyframes float {
+      0% { translate: 0 0; }
+      100% { translate: calc(100vw * var(--dx)) calc(100vh * var(--dy)); }
+    }
+
+    @keyframes spin {
+      0% { rotate: 0deg; }
+      100% { rotate: var(--rot); }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 3rem; }
+      .hero-text p { font-size: 1.1rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+
+    /* =========================================
+       4. ЗАГОЛОВКИ И ТАЙМЛАЙН
+       ========================================= */
+    .timeline-header {
+      margin-bottom: 4rem;
+    }
+    
+    .timeline-header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .section-title { 
+      font-family: var(--font-headline); 
+      font-size: 2.25rem; 
+      font-weight: 700; 
+      margin-bottom: 0.5rem; 
+      text-transform: uppercase;
+      white-space: normal; /* ИЗМЕНЕНО: теперь текст может переноситься */
+      line-height: 1.1; /* ДОБАВЛЕНО: чтобы перенесенные строки смотрелись аккуратно */
+      color: #d37dd4;
+    }
+
+    .section-divider-primary { 
+      width: 4rem; 
+      height: 0.3rem; 
+      background-color: var(--primary); 
+      border-radius: 9999px; 
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-left: 2.5rem; 
+      padding-bottom: 4rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+    
+    .timeline-item.dimmed { 
+      opacity: 1; 
+    }
+
+    .timeline-item:last-child .timeline-content h3::after {
+      content: '';
+      position: absolute;
+      bottom: 50%;
+      left: -2.5rem; 
+      width: 2px;
+      height: 10rem; 
+      background-color: var(--surface-variant);
+      z-index: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-item:last-child .timeline-content h3::after {
+        left: -3rem; 
+      }
+    }
+
+    .timeline-item.dimmed .timeline-meta,
+    .timeline-item.dimmed .timeline-image-gallery {
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .timeline-item.dimmed .timeline-content h3 {
+      color: rgba(208, 149, 255, 0.7); 
+      transition: color 0.3s ease;
+    }
+
+    .timeline-item.dimmed:hover .timeline-meta,
+    .timeline-item.dimmed:hover .timeline-image-gallery {
+      opacity: 1;
+    }
+
+    .timeline-item.dimmed:hover .timeline-content h3 {
+      color: var(--primary);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 1.2rem; 
+      bottom: -1.2rem; 
+      left: 0;
+      width: 2px;
+      background-color: var(--surface-variant);
+      z-index: 0;
+    }
+
+    .timeline-item:last-child::before { display: none; }
+
+    .timeline-content h3 {
+      position: relative;
+      font-family: var(--font-headline);
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+    }
+
+    .timeline-content h3::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: calc(-2.5rem - 7px);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      box-shadow: 0 0 0 6px var(--background);
+      z-index: 2;
+    }
+
+    .timeline-image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 1.5rem; 
+    }
+
+    .gallery-img {
+      width: 100%;
+      aspect-ratio: 4 / 3; 
+      object-fit: contain;
+      background-color: rgba(255, 255, 255, 0.03); 
+      border-radius: 0.5rem;
+      border: 1px solid var(--surface-variant);
+      position: relative; 
+      z-index: 1;
+      transition: scale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                  border-color 0.4s ease, 
+                  box-shadow 0.4s ease, 
+                  background-color 0.4s ease;
+    }
+
+    .gallery-img:hover {
+      scale: 1.075; 
+      border-color: var(--primary);
+      background-color: rgba(255, 255, 255, 0.08); 
+      box-shadow: 0 10px 25px rgba(208, 149, 255, 0.25);
+      z-index: 10; 
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .timeline-meta .date {
+      font-size: 0.875rem; 
+      font-weight: 700; 
+      letter-spacing: 0.2em; 
+      color: var(--secondary);
+    }
+
+    .timeline-meta .subtitle {
+      font-family: var(--font-headline); 
+      font-size: 1.1rem; 
+      font-weight: 700; 
+      color: var(--on-surface-variant);
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-header {
+        max-width: 75rem; 
+        margin: 0 auto 4rem auto;
+        padding-left: 6.5rem; 
+      }
+      .section-title { font-size: 2.5rem; } 
+      .timeline-list { max-width: 100rem; margin: 0 auto; }
+      
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 1fr 3fr; 
+        gap: 0;
+        padding-left: 0;
+        padding-bottom: 6rem;
+      }
+      .timeline-item::before { left: 25%; bottom: -3rem; }
+      
+      .timeline-meta { 
+        text-align: right; 
+        padding-right: 3rem; 
+        margin-bottom: 0; 
+        padding-top: 0.6rem; 
+      }
+      
+      .timeline-content { padding-left: 3rem; padding-right: 0; margin-bottom: 0; }
+      .timeline-content h3::before { left: calc(-3rem - 7px); }
+    }
+
+    /* =========================================
+       4.5. СТАТИСТИКА
+       ========================================= */
+       .stats-section {
+      padding-top: 0; /* Уменьшаем отступ сверху, так как он уже есть у контейнера таймлайна */
+    }
+
+    /* Растягиваем секцию на весь экран для фона */
+    .stats-section.container {
+      padding-top: 4rem; /* Добавили отступ сверху (такой же, как у остальных секций сайта) */
+      padding-bottom: 4rem; /* Добавили отступ снизу, чтобы после карточек тоже был воздух */
+      max-width: 100%; 
+    }
+
+    /* Ограничиваем ширину заголовка и центрируем сам невидимый блок */
+    .stats-section .timeline-header {
+      max-width: 90rem; /* Стандартная ширина вашего сайта */
+      margin: 0 auto 3rem auto; 
+    }
+
+    .stats-header-inner {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    @media (min-width: 1024px) {
+      .stats-section .timeline-header {
+        padding-left: 0; 
+      }
+    }
+
+    /* Настраиваем сетку карточек */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+      justify-content: flex-start; /* Прижимаем карточки к левому краю, ровно под заголовок */
+      max-width: 90rem; /* Ограничиваем так же, как заголовок */
+      margin: 0 auto; /* Центрируем саму сетку внутри широкой секции */
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .stat-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(208, 149, 255, 0.15);
+      border: 2px solid transparent;
+      
+      /* ИЗМЕНЕНО: заменили transform на translate в списке анимаций */
+      transition: translate 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .stat-card:hover {
+      /* ИЗМЕНЕНО: используем независимое свойство translate (первое значение X, второе Y) */
+      translate: 0 -10px; 
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(208, 149, 255, 0.3);
+    }
+
+    .stat-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .stat-number {
+      font-family: var(--font-headline);
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .stat-small {
+      font-size: 1.5rem;
+      font-weight: 700;
+      /* Чтобы градиент не применялся к мелкому тексту, делаем его обычным цветом */
+      -webkit-text-fill-color: var(--primary); 
+    }
+
+    .stat-desc {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .stat-number { font-size: 3rem; }
+      .stat-icon { font-size: 2.5rem; }
+      .stat-card { padding: 2rem 1.5rem; }
+      
+      /* Центрируем саму сетку с карточками на мобильных */
+      .stats-grid { 
+        justify-content: center; 
+      }
+    }
+
+    /* =========================================
+       5. КАРТА ВОСПОМИНАНИЙ
+       ========================================= */
+       .map-section {
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem var(--spacing-md) 6rem var(--spacing-md);
+      background-color: var(--background);
+    }
+
+    .map-section .timeline-header {
+      max-width: 90rem;
+      margin: 0 auto 3rem auto;
+    }
+
+    @media (min-width: 1024px) {
+      .map-section .timeline-header {
+        padding-left: 0; /* Отключаем боковой сдвиг, который задан для основного таймлайна */
+      }
+    }
+
+    .map-header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #map {
+      width: 100%;
+      max-width: 90rem; /* Увеличили ширину с 75rem до 90rem */
+      height: 80vh; 
+      min-height: 400px;
+      margin: 0 auto; 
+      border-radius: 24px; 
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25); 
+      border: 6px solid #ffffff; 
+      z-index: 5; 
+    }
+    
+    .custom-popup {
+      font-family: var(--font-body);
+    }
+
+    .custom-popup h3 {
+      margin: 0 0 6px 0; 
+      color: #d63031; 
+      font-size: 14px; 
+    }
+    
+    .custom-popup p {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 12px; 
+      line-height: 1.3; 
+    }
+
+    .custom-popup img {
+      width: 100%; 
+      /* max-width: 140px;  */
+      height: auto; 
+      display: block; 
+      border-radius: 6px; 
+      margin: 0 auto 8px; 
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15); 
+      transition: opacity 0.4s ease-in-out; 
+      opacity: 1; 
+    }
+
+    .leaflet-div-icon {
+      background: transparent;
+      border: none;
+    }
+
+    .custom-heart-marker svg {
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      transition: transform 0.2s;
+    }
+
+    .custom-heart-marker:hover svg {
+      transform: scale(1.15);
+    }
+
+    .marquee-ribbon {
+      position: relative;
+      min-width: 100%; /* Делаем чуть шире экрана, чтобы скрыть края при наклоне */
+      left: -2.5vw; /* Центрируем расширенную ленту */
+      background: var(--secondary); /* Используем ваш глубокий фиолетовый для контраста */
+      color: #ffffff;
+      padding: 1.1rem 0;
+      overflow: hidden;
+      display: flex;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      /* Убрали анимацию отсюда */
+    }
+
+    .marquee-content {
+      display: flex;
+      flex-shrink: 0;
+      animation: marquee-scroll 30s linear infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      margin-right: -2px; 
+    }
+
+    /* Для ленты в обратную сторону */
+    .marquee-track.reverse .marquee-content {
+      animation: marquee-scroll-reverse 30s linear infinite;
+    }
+
+    .marquee-content span {
+      font-family: var(--font-headline); /* Используем ваш акцентный шрифт */
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 0 2rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    /* =========================================
+       6. СЕКЦИЯ С ПИСЬМОМ
+       ========================================= */
+    .letter-section {
+      width: 100%;
+      min-height: 100vh;
+      /* ИЛИ БОЛЕЕ РОМАНТИЧНЫЙ ВАРИАНТ ПАСТЕЛЕЙ: */
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem 8rem 1rem;
+      position: relative;
+      overflow: hidden; 
+    }
+
+    .letter-section .timeline-header-inner {
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .envelope-scaler {
+      transform: scale(0.5); 
+      width: 600px;
+      height: 400px;
+      position: relative;
+      isolation: isolate; 
+      margin-top: 5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .envelope-scaler {
+        transform: scale(1); 
+      }
+    }
+
+    .envelope {
+      width: 600px;
+      height: 400px;
+      background-color: #d2706f;
+      z-index: -10;
+      position: absolute;
+    }
+
+    .envelope:before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-right: 300px solid #f4988e;
+      border-left: 300px solid #f8ae9d;
+      border-top: 200px solid transparent;
+      border-bottom: 200px solid #f8ae9d;
+      position: absolute;
+      z-index: 10;
+    }
+
+    .envelope:after {
+      content: " ";
+      width: 600px;
+      height: 400px;
+      border-top: 0.2px solid lightgrey;
+      -webkit-clip-path: polygon(0% 0%, 50% 60%, 100% 0%);
+      clip-path: polygon(0% 0%, 50% 60%, 100% 0%);
+      background-color: #e27878;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 15;
+    }
+
+    .open-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -40%);
+      width: 80px;  
+      height: 80px; 
+      background-color: #e63946;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 10px; 
+      letter-spacing: 1px; 
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      z-index: 25;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border: 3px solid #ffb3b3;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .open-btn:hover { background-color: #d62828; }
+
+    .password-form {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -40%);
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8ae9d;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border: 2px solid #fff;
+      opacity: 0; 
+    }
+
+    .password-form .form-message {
+      margin: 0;
+      color: #ffffff; 
+      font-family: sans-serif;
+      font-size: 14px;
+      text-align: center;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+    }
+
+    .password-form input {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-family: sans-serif;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .password-form button {
+      padding: 8px;
+      background-color: #e63946;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .password-form button:hover { background-color: #d62828; }
+
+    .envelope .letter {
+      position: absolute;
+      background-color: #ffffff;
+      width: 540px; 
+      height: 340px; 
+      border-radius: 3px;
+      box-shadow: 0px 1px 5px #C2C1D2, 0px -1px 5px #C2C1D2;
+      z-index: 5;
+      margin: 30px; 
+      color: #cd8282;
+      overflow: hidden; 
+    }
+
+    .envelope .letter .letter-content {
+      width: 100%;
+      height: 100%;
+      padding: 30px 40px; 
+      box-sizing: border-box;
+      overflow-y: auto; 
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .envelope .letter .fin {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px; 
+      margin-bottom: 20px;
+      display: inline-block; 
+      line-height: 1.4;
+    }
+
+    .envelope .letter p {
+      font-size: 18px; 
+      line-height: 1.6;
+      margin: 0 0 15px 0; 
+    }
+
+    .envelope .letter .icon {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #e27878;
+      z-index: 10; 
+      width: 32px;         
+      height: 32px;        
+      border: 2px solid #e27878; 
+      border-radius: 50%;  
+      display: flex;       
+      justify-content: center; 
+      align-items: center;     
+      transition: all 0.2s ease; 
+    }
+
+    .envelope .letter .icon:hover {
+      background-color: #e27878;
+      color: #ffffff;
+    }
+
+    .letter-decor {
+      position: absolute;
+      bottom: -10px; /* Чуть-чуть опускаем их вниз для органичности */
+      z-index: 5;
+      pointer-events: none; /* Очень важно! Чтобы картинки не перекрывали клики по письму */
+      /* Функция clamp плавно меняет размер: минимум 120px на мобильных, максимум 300px на ПК */
+      width: clamp(225px, 25vw, 500px); 
+    }
+
+    .letter-decor-left {
+      left: -10px; /* Прижимаем к левому краю (можно сделать 0, если хочется сдвинуть в центр) */
+    }
+
+    .letter-decor-right {
+      right: -10px; /* Прижимаем к правому краю */
+    }
+
+    /* --- СЕРДЕЧКИ --- */
+    .hearts {
+      position: absolute;
+      top: 150px; 
+      left: 0;
+      width: 100%; 
+      display: flex;
+      justify-content: center; 
+      gap: 20px; 
+      z-index: 5; 
+      pointer-events: none; 
+    }
+
+    .hearts > div {
+      background-color: red;
+      display: inline-block;
+      height: 15px; 
+      width: 15px;
+      position: relative;
+      transform: rotate(-45deg) scale(0); 
+      opacity: 0;
+    }
+
+    .hearts > div:before, .hearts > div:after {
+      content: "";
+      background-color: red;
+      border-radius: 50%;
+      height: 15px;
+      position: absolute;
+      width: 15px;
+    }
+
+    .hearts > div:before { top: -7.5px; left: 0; }
+    .hearts > div:after { left: 7.5px; top: 0; }
+
+    .hearts.active .one    { animation: heart 1.2s ease-out infinite; }
+    .hearts.active .two    { animation: heart 2s ease-out infinite 0.2s; } 
+    .hearts.active .three  { animation: heart 1.5s ease-out infinite 0.1s; }
+    .hearts.active .four   { animation: heart 2.3s ease-out infinite 0.3s; }
+    .hearts.active .five   { animation: heart 1.7s ease-out infinite; }
+    .hearts.active .six    { animation: heart 1.9s ease-out infinite 0.4s; }
+    .hearts.active .seven  { animation: heart 2.1s ease-out infinite 0.15s; }
+    .hearts.active .eight  { animation: heart 1.6s ease-out infinite 0.3s; }
+    .hearts.active .nine   { animation: heart 2.2s ease-out infinite 0.5s; }
+    .hearts.active .ten    { animation: heart 1.8s ease-out infinite 0.25s; }
+    .hearts.active .eleven { animation: heart 2.0s ease-out infinite 0.45s; }
+    .hearts.active .twelve { animation: heart 2.4s ease-out infinite 0.1s; }
+
+
+    /* Обертка для персонажей и их сообщений */
+    .character-wrapper {
+      position: absolute;
+      bottom: -10px;
+      z-index: 5;
+      pointer-events: none; /* Чтобы баблы не перекрывали клик по конверту */
+      width: clamp(225px, 25vw, 500px);
+    }
+
+    .letter-decor-left { left: -10px; }
+    .letter-decor-right { right: -10px; }
+
+    /* Сбрасываем позиционирование самих картинок внутри обертки */
+    .character-wrapper .letter-decor {
+      position: relative;
+      width: 100%;
+      bottom: auto;
+      left: auto;
+      right: auto;
+    }
+
+    /* Общие стили для облачков текста */
+    .speech-bubble {
+      position: absolute;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-family: var(--font-body);
+      font-size: clamp(0.75rem, 1.2vw, 1.1rem);
+      font-weight: 700;
+      color: #d62828; /* Цвет текста под стиль кнопки/конверта */
+      box-shadow: 0 10px 30px rgba(134, 32, 157, 0.4);
+      border: 2px solid #f8ae9d;
+      z-index: 10;
+      white-space: nowrap;
+      
+      /* Анимация: появление и плавное покачивание */
+      opacity: 0;
+      animation: 
+        pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+        float-bubble 3s ease-in-out infinite;
+      animation-delay: 1s; /* Баблы появятся через секунду после загрузки/скролла */
+    }
+
+    .speech-bubble::after, .speech-bubble::before {
+      content: '';
+      position: absolute;
+    }
+
+    .bubble-left {
+      top: 8%; 
+      right: -18%; 
+      border-bottom-left-radius: 0; /* Делаем левый нижний угол абсолютно острым */
+    }
+
+    /* Внешний контур хвостика (цвет рамки #f8ae9d) */
+    .bubble-left::before {
+      bottom: -14px; /* Опускаем ровно под бабл */
+      left: -2px; /* Прижимаем идеально к левой рамке (учитывая ее толщину 2px) */
+      border-style: solid;
+      border-width: 14px 16px 0 0;
+      border-color: #f8ae9d transparent transparent transparent;
+    }
+
+    /* Внутренняя часть хвостика (белая) */
+    .bubble-left::after {
+      bottom: -10px; /* Сдвигаем чуть выше, чтобы оставить нижнюю рамку */
+      left: 0px; /* Сдвигаем правее, чтобы оставить левую рамку */
+      border-style: solid;
+      border-width: 10px 12px 0 0;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .bubble-right {
+      top: 5%;
+      left: 15%; 
+      border-bottom-right-radius: 0; /* Делаем правый нижний угол абсолютно острым */
+    }
+
+    /* Внешний контур хвостика (цвет рамки #f8ae9d) */
+    .bubble-right::before {
+      bottom: -14px; 
+      right: -2px; /* Прижимаем идеально к правой рамке */
+      border-style: solid;
+      border-width: 14px 0 0 16px; /* Зеркальные пропорции для правой стороны */
+      border-color: #f8ae9d transparent transparent transparent;
+    }
+
+    /* Внутренняя часть хвостика (белая) */
+    .bubble-right::after {
+      bottom: -10px; 
+      right: 0px; 
+      border-style: solid;
+      border-width: 10px 0 0 12px;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    @media (max-width: 768px) {
+      .speech-bubble {
+        padding: 6px 12px; /* Делаем само облачко компактнее */
+        font-size: 0.75rem; /* Уменьшаем текст */
+      }
+
+      .bubble-left {
+        top: -5%; /* Поднимаем выше над Dudu (раньше было 10%) */
+        right: -40%; /* Чуть сдвигаем ближе к центру экрана */
+      }
+
+      .bubble-right {
+        top: 13%; /* Поднимаем выше над Bubu (раньше было 5%) */
+        left: -20%; /* Тоже чуть ближе к центру */
+      }
+    }
+
+    /* Адаптация для мобильных телефонов */
+    @media (max-width: 768px) {
+      .marquee-ribbon {
+        padding: 0.6rem 0;
+        margin: 0rem 0;
+        transform: rotate(0deg) scale(1.05);
+      }
+      .marquee-content span {
+        font-size: 1.2rem;
+        padding: 0 1.5rem;
+      }
+    }
+
+    @keyframes pop-in {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes float-bubble {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -8px; }
+    }
+
+    @keyframes heart {
+      0% { transform: translateY(0) rotate(-45deg) scale(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-350px) rotate(-45deg) scale(1.3); opacity: 0; }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @keyframes marquee-scroll-reverse {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0); }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1 class="coming-soon-text">Скоро</h1>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-text">
+        <h1>НАМ ДВА ГОДА!!!</h1>
+        <p>Наш путь, наша любовь, наша история</p>
+      </div>
+    </section>
+
+    <div class="marquee-ribbon">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span>
+        </div>
+        <div class="marquee-content">
+          <span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span><span>✦ I LOVE YOU ✦</span>
+        </div>
+      </div>
     </div>
+
+    <section class="container">
+      <header class="timeline-header">
+        <div class="timeline-header-inner">
+          <h2 class="section-title">Наш путь</h2>
+          <div class="section-divider-primary"></div>
+        </div>
+      </header>
+      
+      <ul class="timeline-list">
+        
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">МАЙ 2024</div>
+          </div>
+          <div class="timeline-content">
+            <h3>ЗНАКОМСТВО</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/znakomstvo1.jpg" alt="Знакомство фото 1" class="gallery-img" >
+              <img src="images/znakomstvo2.jpg" alt="Знакомство фото 2" class="gallery-img" >
+              <img src="images/znakomstvo3.jpg" alt="Знакомство фото 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">ИЮЛЬ 2024</div>
+          </div>
+          <div class="timeline-content">
+            <h3>НАЧАЛИ ВСТРЕЧАТЬСЯ!</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/otnoshenia1.jpg" alt="Начало отношений 1" class="gallery-img" >
+              <img src="images/otnoshenia2.png" alt="Начало отношений 2" class="gallery-img" >
+              <img src="images/otnoshenia3.JPG" alt="Начало отношений 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">АВГУСТ 2024</div>
+          </div>
+          <div class="timeline-content">
+            <h3>СЪЕХАЛИСЬ! ЖИВЁМ ВМЕСТЕ</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/zniznvmeste1.jpg" alt="Совместная жизнь 1" class="gallery-img" >
+              <img src="images/zniznvmeste2.jpg" alt="Совместная жизнь 2" class="gallery-img" >
+              <img src="images/zniznvmeste3.jpeg" alt="Совместная жизнь 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">ИЮЛЬ 2025</div>
+          </div>
+          <div class="timeline-content">
+            <h3>ОДИН ГОД ОТНОШЕНИЙ!</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/oneyear1.jpg" alt="Один год 1" class="gallery-img" >
+              <img src="images/oneyear2.jpg" alt="Один год 2" class="gallery-img" >
+              <img src="images/oneyear3.JPG" alt="Один год 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">НОЯБРЬ 2025</div>
+          </div>
+          <div class="timeline-content">
+            <h3>ПЕРЕЕЗД В НОВИНКИ</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/novinki1.JPG" alt="Переезд в Новинки 1" class="gallery-img" >
+              <img src="images/novinki2.JPG" alt="Переезд в Новинки 2" class="gallery-img" >
+              <img src="images/novinki3.JPG" alt="Переезд в Новинки 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <div class="date">СЕГОДНЯ!!!!</div>
+          </div>
+          <div class="timeline-content">
+            <h3>ДВА ГОДА ОТНОШЕНИЙ!</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/twoyears3.JPG" alt="Два года 1" class="gallery-img" >
+              <img src="images/twoyears1.png" alt="Два года 2" class="gallery-img" >
+              <img src="images/twoyears2.jpg" alt="Два года 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+
+        <li class="timeline-item dimmed">
+          <div class="timeline-meta">
+            <div class="date">СКОРО! (24 ИЮЛЯ 2026)</div>
+            <div class="subtitle" id="countdown-timer">Осталось: вычисляем...</div>
+          </div>
+          <div class="timeline-content">
+            <h3>ПЕРЕЕЗД В ПИТЕР!!!</h3>
+            <div class="timeline-image-gallery">
+              <img src="images/piter1.jpg" alt="Переезд в Питер 1" class="gallery-img" >
+              <img src="images/piter2.jpg" alt="Переезд в Питер 2" class="gallery-img" >
+              <img src="images/piter3.jpg" alt="Переезд в Питер 3" class="gallery-img" >
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="marquee-ribbon">
+      <div class="marquee-track reverse">
+        <div class="marquee-content">
+          <span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span>
+        </div>
+        <div class="marquee-content">
+          <span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span><span>♡ VIKI WOLLY & MOXIE ♡</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="container stats-section" style="background: linear-gradient(to right, var(--secondary), var(--primary));" id="statistics">
+      <header class="timeline-header">
+        <div class="timeline-header-inner stats-header-inner">
+          <h2 class="section-title" style="color: var(--background);">Наша статистика</h2>
+          <div class="section-divider-primary" style="background-color: var(--background);"></div>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">❤️</div>
+          <div class="stat-number"><span class="counter" data-target="730">0</span></div>
+          <div class="stat-desc">Дней бесконечной любви</div>
+        </div>
+      
+        <div class="stat-card">
+          <div class="stat-icon">☕️</div>
+          <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
+          <div class="stat-desc">Выпитых чашек кофе</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🍕</div>
+          <div class="stat-number"><span class="counter" data-target="25">0</span>+</div>
+          <div class="stat-desc">Посещенных кафе и ресторанов</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-number"><span class="counter" data-target="2">0</span> <span class="stat-small">(скоро 3)</span></div>
+          <div class="stat-desc">Переезда</div>
+        </div>
+      
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-number"><span class="counter" data-target="185000">0</span>+</div>
+          <div class="stat-desc">Сообщений</div>
+        </div>
+      
+        <div class="stat-card">
+          <div class="stat-icon">📸</div>
+          <div class="stat-number"><span class="counter" data-target="1000">0</span>+</div>
+          <div class="stat-desc">Совместных фото</div>
+        </div>
+      
+        <div class="stat-card">
+          <div class="stat-icon">🍿</div>
+          <div class="stat-number"><span class="counter" data-target="50">0</span>+</div>
+          <div class="stat-desc">Просмотренных фильмов и сериалов</div>
+        </div>
+      
+        <div class="stat-card">
+          <div class="stat-icon">📱</div>
+          <div class="stat-number"><span class="counter" data-target="1500">0</span>+</div>
+          <div class="stat-desc">Отправленных рилсов и тиктоков</div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <div class="marquee-ribbon">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span>
+        </div>
+        <div class="marquee-content">
+          <span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span><span>✧ HAPPY ANNIVERSARY ✧</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="map-section" id="memory-map">
+      <header class="timeline-header">
+        <div class="timeline-header-inner">
+          <h2 class="section-title">Карта воспоминаний</h2>
+          <div class="section-divider-primary"></div>
+        </div>
+      </header>
+      
+      <div class="mapp" id="map"></div>
+    </section>
+
+    <div class="marquee-ribbon">
+      <div class="marquee-track reverse">
+        <div class="marquee-content">
+          <span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span>
+        </div>
+        <div class="marquee-content">
+          <span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span><span>✿ 2 YEARS ✿</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="letter-section" id="secret-message">
+
+      <div class="character-wrapper letter-decor-left">
+        <div class="speech-bubble bubble-left">Для тебя подготовлено письмо!</div>
+        <img src="images/dudu-message.png" alt="Dudu" class="letter-decor">
+      </div>
+      
+      <div class="character-wrapper letter-decor-right">
+        <div class="speech-bubble bubble-right">Читай его скорее!</div>
+        <img src="images/bubu-message.png" alt="Bubu" class="letter-decor">
+      </div>
+      
+      
+      <div class="envelope-scaler">
+        <div class="envelope">
+          
+          <div class="open-btn">Прочитать</div>
+
+          <div class="password-form">
+            <div class="form-message">Только для Viki Wolly</div> 
+            <input type="password" id="pass-input" placeholder="Введите пароль">
+            <button id="pass-submit">Открыть</button>
+          </div>
+
+          <div class="hearts">
+            <div class="one"></div><div class="two"></div><div class="three"></div>
+            <div class="four"></div><div class="five"></div><div class="six"></div>
+            <div class="seven"></div><div class="eight"></div><div class="nine"></div>
+            <div class="ten"></div><div class="eleven"></div><div class="twelve"></div>
+          </div>
+            
+          <div class="letter">
+            <div class="icon" aria-hidden="true">&#10006;</div>
+            <div class="letter-content">
+              <span class="fin">
+                Дорогая моя Viki Wolly! <br> Поздравляю вас с годовщиной! Нам уже целых два года!!!
+                За это время мы прошли столько всего вместе! Вы уже успели закончить универ!!! Сдать госы и аккредитацию!!! (в чём я нисколько не сомневался)
+                И вот уже через 10 дней мы едем в Питер!!! Казалось бы, мы так долго этого ждали, казалось ещё столько времени до этого момента, а в итоге это уже совсем скоро!
+                Целых два года с вами пролетели очень быстро! А сколько всего ещё нас ждёт впереди!!! Спасибо вам за всю заботу, радость, любовь, за все эмоции, которые вы мне дарили всё это время!!!
+                Я очень рад, что мне так повезло встретить вас!! Даже не знаю, как сложилась бы моя жизнь сейчас, не написав бы я тогда вам про крутую юбку. 
+                Спасибо вам за то что вы у меня есть!!! Люблю вас очень сильно!!!!!
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CSSRulePlugin.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // 1. ФУНКЦИЯ ПРЕДЗАГРУЗКИ ВСЕХ ИЗОБРАЖЕНИЙ
+    const preloadImages = () => {
+      const imageUrls = [
+        // Геройский блок (летающие фото от bubududu1.png до bubududu20.png)
+        ...Array.from({length: 20}, (_, i) => `images/bubududu${i+1}.png`),
+        
+        // Изображения декора
+        'images/dudu-message.png', 
+        'images/bubu-message.png',
+        
+        // Изображения с карты (чтобы они открывались моментально при клике)
+        "images/dvorec.JPG", 
+        "images/chukotka1.jpeg", 
+        "images/chukotka2.jpeg", 
+        "images/chukotka3.jpeg", 
+        "images/chukotka4.jpeg", 
+        "images/chukotka5.jpeg", 
+        "images/chukotka6.jpeg", 
+        "images/chukotka7.jpeg",
+        "images/zhar-ptica1.jpeg", 
+        "images/zhar-ptica2.jpeg", 
+        "images/zhar-ptica3.jpeg", 
+        "images/zhar-ptica4.jpeg", 
+        "images/zhar-ptica5.jpeg",
+        "images/naberezhnaya1.png", 
+        "images/naberezhnaya2.png", 
+        "images/naberezhnaya3.png", 
+        "images/naberezhnaya4.gif", 
+        "images/naberezhnaya5.png",
+        "images/fantastika1.jpeg", 
+        "images/fantastika2.jpeg", 
+        "images/fantastika3.jpeg",
+        "images/nebo1.jpeg", 
+        "images/nebo2.jpeg", 
+        "images/nebo3.jpeg",
+        "images/shokolad1.jpg", 
+        "images/shokolad2.jpg",
+        "images/saluki.jpeg", 
+        "images/ssshhhiiittt.gif",
+        "images/dima-gavrilov1.jpeg", 
+        "images/dima-gavrilov2.jpeg",
+        "images/novinki4.jpeg", 
+        "images/novinki5.jpeg", 
+        "images/novinki6.jpeg", 
+        "images/novinki7.jpeg", 
+        "images/novinki8.jpeg",
+        "images/vokzal1.jpeg", 
+        "images/vokzal2.jpeg",
+        "images/mega.jpeg"
+      ];
+
+      // Собираем все обычные теги <img> из HTML (таймлайн), чтобы они тоже попали в кеш
+      document.querySelectorAll('img').forEach(img => {
+        if (img.getAttribute('src')) {
+          imageUrls.push(img.getAttribute('src'));
+        }
+      });
+
+      // Убираем дубликаты
+      const uniqueUrls = [...new Set(imageUrls)];
+
+      // Загружаем каждую картинку в кэш браузера невидимо для пользователя
+      uniqueUrls.forEach(url => {
+        const img = new Image();
+        img.src = url;
+      });
+    };
+
+    // Запускаем предзагрузку сразу, не дожидаясь построения DOM
+    preloadImages();
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const srTop = ScrollReveal({ origin: 'top', distance: '50px', duration: 1500, reset: false });
+      srTop.reveal('.timeline-item', { interval: 150, delay: 200 });
+      srTop.reveal('.hero-text h1', { interval: 150, delay: 200 });
+
+      const srBottom = ScrollReveal({ origin: 'bottom', distance: '80px', duration: 1500, reset: false });
+      srBottom.reveal('.gallery-img', { interval: 150, delay: 300 });
+      srBottom.reveal('.hero-text p', { interval: 150, delay: 200 });
+      srBottom.reveal('.envelope-scaler', { interval: 150, delay: 200 });
+      srBottom.reveal('.mapp', { 
+        interval: 150, 
+        delay: 300,        /* Немного уменьшили задержку, так как мы уже ждем скролла */
+        viewFactor: 0.3    /* Анимация начнется только когда 50% карты появится на экране */
+      });
+
+      srBottom.reveal('.stat-card', { 
+        interval: 150, 
+        delay: 200,
+        // beforeReveal срабатывает ровно в тот момент, когда карточка начинает появляться
+        beforeReveal: function (el) {
+          // Ищем наш счетчик внутри конкретной появившейся карточки
+          const counterSpan = el.querySelector('.counter');
+          if (counterSpan) {
+            // Берем финальное число из атрибута data-target
+            const target = parseInt(counterSpan.getAttribute('data-target'), 10);
+            const counterObj = { value: 0 };
+            
+            // Запускаем GSAP анимацию от 0 до target
+            gsap.to(counterObj, {
+              value: target,
+              duration: 2.5, // Сколько секунд длится анимация цифр
+              ease: "power2.out", // Плавное замедление к концу
+              onUpdate: function () {
+                // На каждом кадре обновляем текст на округленное значение
+                counterSpan.innerText = Math.floor(counterObj.value);
+              }
+            });
+          }
+        }
+      });
+
+      const srLeft = ScrollReveal({ origin: 'left', distance: '150px', duration: 1500, reset: false });
+      srLeft.reveal('.letter-decor-left', { delay: 200 });
+      srLeft.reveal('.section-title', { delay: 200 });
+      srLeft.reveal('.section-divider-primary', { delay: 200 });
+
+      const srRight = ScrollReveal({ origin: 'right', distance: '150px', duration: 1500, reset: false });
+      srRight.reveal('.letter-decor-right', { delay: 200 });
+
+      // 1. Анимация главного экрана
+      const initHeroImages = () => {
+        const heroSection = document.getElementById('hero');
+        const imageUrls = [
+          'images/bubududu1.png', 
+          'images/bubududu2.png', 
+          'images/bubududu3.png', 
+          'images/bubududu4.png',
+          'images/bubududu5.png', 
+          'images/bubududu6.png', 
+          'images/bubududu7.png', 
+          'images/bubududu8.png',
+          'images/bubududu9.png', 
+          'images/bubududu10.png', 
+          'images/bubududu11.png', 
+          'images/bubududu12.png',
+          'images/bubududu13.png',
+          'images/bubududu14.png', 
+          'images/bubududu15.png', 
+          'images/bubududu16.png',
+          'images/bubududu17.png',
+          'images/bubududu18.png', 
+          'images/bubududu19.png', 
+          'images/bubududu20.png',
+        ];
+
+        const cols = 5;
+        const rows = 4;
+        const cellWidth = 100 / cols;   
+        const cellHeight = 100 / rows;  
+
+        imageUrls.forEach((url, index) => {
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = ""; 
+          img.classList.add('floating-img');
+
+          const size = Math.floor(Math.random() * 100) + 120; 
+
+          const col = index % cols;
+          const row = Math.floor(index / cols);
+
+          const randomOffsetX = Math.random() * (cellWidth - (size / window.innerWidth * 100)); 
+          const randomOffsetY = Math.random() * (cellHeight - (size / window.innerHeight * 100));
+
+          const left = (col * cellWidth) + randomOffsetX;
+          const top = (row * cellHeight) + randomOffsetY;
+
+          const dx = (Math.random() - 0.5) * 0.3; 
+          const dy = (Math.random() - 0.5) * 0.3;
+          const spins = Math.floor(Math.random() * 3) + 1; 
+          const direction = Math.random() > 0.5 ? 1 : -1;  
+          const rot = spins * 360 * direction;
+          
+          const duration = Math.floor(Math.random() * 20) + 20;     
+          const spinDuration = Math.floor(Math.random() * 50) + 50; 
+          const delay = Math.random() * 20;
+
+          img.style.cssText = `
+            --img-width: ${size}px;
+            --img-height: ${size * 0.8}px;
+            left: ${left}vw;
+            top: ${top}vh;
+            --dx: ${dx};
+            --dy: ${dy};
+            --rot: ${rot}deg;
+            animation: float ${duration}s linear infinite alternate, spin ${spinDuration}s linear infinite;
+            animation-delay: -${delay}s;
+          `;
+
+          heroSection.appendChild(img);
+        });
+      };
+
+      // 2. Таймер
+      const initCountdown = () => {
+        const targetDate = new Date(2026, 6, 24); 
+        const countdownElement = document.getElementById('countdown-timer');
+        const pluralRules = new Intl.PluralRules('ru-RU');
+        const daySuffixes = {
+          one: 'день',
+          few: 'дня',
+          many: 'дней',
+          other: 'дней' 
+        };
+
+        const currentDate = new Date();
+        currentDate.setHours(0, 0, 0, 0); 
+        
+        const diffTime = targetDate - currentDate;
+
+        if (diffTime <= 0) {
+          countdownElement.textContent = "Ура, мы едем в Питер!";
+          return;
+        }
+
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const rule = pluralRules.select(diffDays);
+        const dayWord = daySuffixes[rule];
+
+        countdownElement.textContent = `Осталось: ${diffDays} ${dayWord}!!!`;
+      };
+
+      // 3. Инициализация карты
+      const initMap = () => {
+        const map = L.map('map', {
+          scrollWheelZoom: false // Отключаем случайный зум колесиком мыши при скролле страницы
+        }).setView([56.31, 43.99], 13);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        }).addTo(map);
+
+        const heartIcon = L.divIcon({
+            html: `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 30px; height: 30px;">
+                    <path fill="#e74c3c" d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/>
+                </svg>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 30],
+            className: 'custom-heart-marker'
+        });
+
+        const memoryPlaces = [
+          { name: "Остановка у дворца спорта", coords: [56.292442, 43.982643], info: "Место, где мы впервые встретились", images: ["images/dvorec.JPG"] },
+          { name: "Чукотка", coords: [56.291816, 44.016231], info: "Первый поцелуй и почти полтора года совместной жизни", images: ["images/chukotka1.jpeg", "images/chukotka2.jpeg", "images/chukotka3.jpeg", "images/chukotka4.jpeg", "images/chukotka5.jpeg", "images/chukotka6.jpeg", "images/chukotka7.jpeg"] },
+          { name: "Жар-птица", coords: [56.296265, 44.041489], info: "Место, куда мы часто ходили кушать макдончик и не только", images: ["images/zhar-ptica1.jpeg", "images/zhar-ptica2.jpeg", "images/zhar-ptica3.jpeg", "images/zhar-ptica4.jpeg", "images/zhar-ptica5.jpeg"] },
+          { name: "Набережная", coords: [56.328673, 43.983380], info: "Ночная прогулка + макдончик", images: ["images/naberezhnaya1.png", "images/naberezhnaya2.png", "images/naberezhnaya3.png", "images/naberezhnaya4.gif", "images/naberezhnaya5.png"] },
+          { name: "Фантастик бэби", coords: [56.306661, 44.074707], info: "А здесь мы пили пимсик и старкрякс", images: ["images/fantastika1.jpeg", "images/fantastika2.jpeg", "images/fantastika3.jpeg"] },
+          { name: "Небо", coords: [56.308727, 43.987783], info: "А сюда мы ходили в LC Waikiki смотреть всякие штуки ну и покушать тоже", images: ["images/nebo1.jpeg", "images/nebo2.jpeg", "images/nebo3.jpeg"] },
+          { name: "Шоколад (счастье)", coords: [56.319314, 44.026268], info: "Здесь смотрели зоотрополис и чебурашку", images: ["images/shokolad1.jpg", "images/shokolad2.jpg"] },
+          { name: "Концерт салуки", coords: [56.331510, 44.006460], info: "Наш второй совместный концерт", images: ["images/saluki.jpeg"] },
+          { name: "Концерт щитов", coords: [56.322018, 44.043528], info: "Наш первый совместный концерт", images: ["images/ssshhhiiittt.gif"] },
+          { name: "Стендап", coords: [56.322436, 44.001107], info: "А здесь мы слушали шутки Димы Гаврилова", images: ["images/dima-gavrilov1.jpeg", "images/dima-gavrilov2.jpeg"] },
+          { name: "Наши любимые новинки", coords: [56.204534, 43.880653], info: "Оставшиеся полгода совместной жизни", images: ["images/novinki4.jpeg", "images/novinki5.jpeg", "images/novinki6.jpeg", "images/novinki7.jpeg", "images/novinki8.jpeg"] },
+          { name: "Вокзал", coords: [56.321693, 43.945426], info: "Отсюда уезжали в Питер!", images: ["images/vokzal1.jpeg", "images/vokzal2.jpeg"] },
+          { name: "МЕГА", coords: [56.225778, 44.070936], info: "Здесь закупались на новый год", images: ["images/mega.jpeg"] },
+        ];
+
+        memoryPlaces.forEach((place, index) => {
+            const marker = L.marker(place.coords, {icon: heartIcon}).addTo(map);
+            
+            let popupContent = `
+                <div class="custom-popup">
+                    <h3>${place.name}</h3>
+            `;
+            
+            if (place.images && place.images.length > 0) {
+                popupContent += `<img id="popup-img-${index}" src="${place.images[0]}" alt="Фотография ${place.name}" />`;
+            }
+
+            popupContent += `
+                    <p>${place.info}</p>
+                </div>
+            `;
+            
+            marker.bindPopup(popupContent, { maxWidth: 160, minWidth: 140 });
+
+            let slideshowInterval; 
+
+            marker.on('popupopen', () => {
+                if (place.images && place.images.length > 1) {
+                    let currentImgIndex = 0;
+                    const imgElement = document.getElementById(`popup-img-${index}`);
+                    
+                    slideshowInterval = setInterval(() => {
+                        if (imgElement) {
+                            imgElement.style.opacity = 0;
+                            setTimeout(() => {
+                                currentImgIndex = (currentImgIndex + 1) % place.images.length;
+                                imgElement.src = place.images[currentImgIndex];
+                                imgElement.style.opacity = 1; 
+                            }, 400); 
+                        }
+                    }, 2000); 
+                }
+            });
+
+            marker.on('popupclose', () => {
+                clearInterval(slideshowInterval); 
+            });
+        });
+      };
+
+      initHeroImages();
+      initCountdown();
+      initMap();
+    });
+
+    // 4. Анимация письма с паролем
+    $(function() {
+      gsap.registerPlugin(CSSRulePlugin);
+
+      var flap = CSSRulePlugin.getRule(".envelope:after"); 
+      var env = CSSRulePlugin.getRule(".envelope:before"); 
+      var timeline1 = gsap.timeline({ repeatDelay: 1, paused: true});
+      var timeline2 = gsap.timeline({ repeatDelay: 1, paused: true});
+
+      const secretPassword = atob("MTQwNzIwMjQ="); 
+
+      timeline1.to(".password-form", {duration: 0.2, autoAlpha: 0, display: "none"})
+        .to(flap, { duration: 0.6, ease: "back.out", cssRule: {transformOrigin:"top",  rotateX: 180, zIndex:0}  }, "<") 
+        .call(function() { $(".hearts").addClass("active"); }, null, 0.1) 
+        .to(".letter", {duration: 0.6, transformOrigin:"top", ease: "back.inOut", translateY: -420}, 0.6 ) 
+        .set(env, {cssRule: {zIndex: 0}})
+        .to(".letter", {duration: 0.6, scale: 1.25, translateY: -100}); 
+
+      timeline2.call(function() { $(".hearts").removeClass("active"); }) 
+        .to(".letter", {duration: 0.6, ease: "back.in", scale: 1, translateY: -420})
+        .set(env, {cssRule: {zIndex: 10}})
+        .to(".letter", {duration: 0.6, transformOrigin:"top", ease: "back.in", translateY: 0} )
+        .set(flap, {cssRule: {zIndex:15}})
+        .to(flap, { duration: 0.6, cssRule: {transformOrigin:"top", rotateX: 0, ease: "back.in"} })
+        .to(".open-btn", {duration: 0.3, autoAlpha: 1, display: "flex"}); 
+        
+      $(".open-btn").click(function(event) {
+        event.stopPropagation();
+        gsap.to(".open-btn", {duration: 0.2, autoAlpha: 0, display: "none"});
+        gsap.fromTo(".password-form", {autoAlpha: 0}, {duration: 0.3, autoAlpha: 1, display: "flex", delay: 0.2});
+      });  
+
+      $("#pass-submit").click(function(event){
+        event.stopPropagation();
+        var enteredPass = $("#pass-input").val().trim().toLowerCase(); 
+        
+        if(enteredPass === secretPassword.toLowerCase()) {
+           timeline1.restart(); 
+           $("#pass-input").val(""); 
+           
+           // 1. Сбрасываем анимацию pop-in, чтобы освободить свойство transform для GSAP,
+           // при этом оставляем только бесконечное покачивание float-bubble
+           gsap.set(".bubble-left, .bubble-right", { 
+             animation: "float-bubble 3s ease-in-out infinite" 
+           });
+           
+           // 2. Запускаем красивое исчезновение и смену текста
+           gsap.to(".bubble-left, .bubble-right", {
+             opacity: 0,
+             scale: 0.5,
+             duration: 0.3,
+             onComplete: function() {
+               // Меняем текст внутри облачков
+               $(".bubble-left").text("Поздравляем!!!");
+               $(".bubble-right").text("Ура!!!");
+               
+               // Проверяем, с телефона ли мы сидим (ширина экрана меньше 768px)
+               var isMobile = window.innerWidth <= 768;
+               
+               // Задаем разные дистанции отлета для ПК и для телефона
+               var shiftLeft = isMobile ? -95 : -145;
+               var shiftRight = isMobile ? 80 : 110;
+               
+               // Левый бабл
+               gsap.to(".bubble-left", { 
+                 opacity: 1, 
+                 scale: 1, 
+                 x: shiftLeft, 
+                 duration: 0.5, 
+                 ease: "back.out(1.5)" 
+               });
+               
+               // Правый бабл
+               gsap.to(".bubble-right", { 
+                 opacity: 1, 
+                 scale: 1, 
+                 x: shiftRight, 
+                 duration: 0.5, 
+                 ease: "back.out(1.5)" 
+               });
+             }
+           });
+
+        } else {
+           $("#pass-input").val("");
+           gsap.fromTo(".password-form", {x: -10}, {x: 10, duration: 0.1, yoyo: true, repeat: 3, onComplete: () => gsap.set(".password-form", {x: 0})});
+        }
+      });
+
+      $("#pass-input").keypress(function(e) {
+        if(e.which === 13) {
+           $("#pass-submit").click();
+        }
+      });
+
+      $(".icon").click(function(event){
+        event.stopPropagation();
+        timeline2.restart();
+      });  
+
+      $(".letter").click(function(event){
+        event.stopPropagation();
+      });
+      $(".password-form").click(function(event){
+        event.stopPropagation();
+      });
+    });
+  </script>
 
 </body>
 </html>
